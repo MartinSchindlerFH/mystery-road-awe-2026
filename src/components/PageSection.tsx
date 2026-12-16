@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
 
 type PageSectionProps = {
   title: string;
@@ -6,6 +6,10 @@ type PageSectionProps = {
 };
 
 export function PageSection({ title, children }: PageSectionProps) {
+  useEffect(() => {
+    document.title = `${title} – Project ReMotion (React)`;
+  }, [title]);
+
   return (
     <section>
       <h2>{title}</h2>
