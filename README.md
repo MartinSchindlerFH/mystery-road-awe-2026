@@ -72,3 +72,9 @@ The React version (`index.html` + `src/`) is organised by feature, not by file t
 Rule: a component lives in the feature folder of the only page that imports it. The
 moment a second feature imports it, it moves to `src/components/`. `shell/`, `routing/`
 and `data/` are not features; they are the infrastructure every page sits in.
+
+## Development Backend
+
+This project includes a development backend that mocks actual production systems, e.g. by serving
+static content. This server is automatically started when running `npm run dev`, but not deployed to
+production
