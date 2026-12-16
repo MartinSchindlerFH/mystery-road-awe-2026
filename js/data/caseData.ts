@@ -21,11 +21,11 @@ const STORAGE_KEY_HYPOTHESIS = "remotion_hypothesis";
 
 export async function loadCaseFile(): Promise<CaseFile> {
   const [caseData, people, locations, evidence, timeline] = await Promise.all([
-    fetchJson<CaseData>("data/case.json"),
-    fetchJson<Person[]>("data/people.json"),
-    fetchJson<CaseLocation[]>("data/locations.json"),
-    fetchJson<Evidence[]>("data/evidence.json"),
-    fetchJson<TimelineEvent[]>("data/timeline.json"),
+    fetchJson<CaseData>("case"),
+    fetchJson<Person[]>("people"),
+    fetchJson<CaseLocation[]>("locations"),
+    fetchJson<Evidence[]>("evidence"),
+    fetchJson<TimelineEvent[]>("timeline"),
   ]);
   return { caseData, people, locations, evidence, timeline };
 }
@@ -77,7 +77,7 @@ export function loadHypothesis(): Hypothesis {
 }
 
 async function fetchJson<T>(path: string): Promise<T> {
-  const res = await fetch(path);
+  const res = await fetch(`http://localhost:3000/${path}`);
   if (!res.ok) {
     throw new Error("Could not load " + path + " (" + res.status + ")");
   }

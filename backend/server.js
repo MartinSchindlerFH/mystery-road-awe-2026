@@ -1,7 +1,10 @@
 import express from "express";
 import fs from "node:fs/promises";
+import cors from "cors";
 
 const app = express();
+
+app.use(cors({ origin: true }));
 
 app.get("/case", async (req, res, next) => {
   try {
