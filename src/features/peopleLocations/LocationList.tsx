@@ -1,16 +1,17 @@
-import type { CaseLocation } from "../../../js/types";
 import { LocationCard } from "./LocationCard.jsx";
+import { fetchLocations } from "../../../js/data";
+import { Loadable } from "../../components/Loadable";
 
-type LocationListProps = {
-  locations: CaseLocation[];
-};
+export function LocationList() {
+  const { data: locations, loading, error } = fetchLocations();
 
-export function LocationList({ locations }: LocationListProps) {
   return (
-    <div className="locations-grid">
-      {locations.map((location) => (
-        <LocationCard key={location.id} location={location} />
-      ))}
-    </div>
+    <Loadable loading={loading} errorMessage={error}>
+      <div className="locations-grid">
+        {locations.map((location) => (
+          <LocationCard key={location.id} location={location} />
+        ))}
+      </div>
+    </Loadable>
   );
 }

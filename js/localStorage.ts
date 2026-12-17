@@ -1,34 +1,8 @@
-import type {
-  CaseData,
-  CaseLocation,
-  Evidence,
-  Hypothesis,
-  Person,
-  TimelineEvent,
-} from "../types";
-
-export type CaseFile = {
-  caseData: CaseData;
-  people: Person[];
-  locations: CaseLocation[];
-  evidence: Evidence[];
-  timeline: TimelineEvent[];
-};
+import { Hypothesis } from "./types";
 
 const STORAGE_KEY_BOOKMARKS = "remotion_bookmarks";
 const STORAGE_KEY_NOTES = "remotion_notes";
 const STORAGE_KEY_HYPOTHESIS = "remotion_hypothesis";
-
-export async function loadCaseFile(): Promise<CaseFile> {
-  const [caseData, people, locations, evidence, timeline] = await Promise.all([
-    fetchJson<CaseData>("case"),
-    fetchJson<Person[]>("people"),
-    fetchJson<CaseLocation[]>("locations"),
-    fetchJson<Evidence[]>("evidence"),
-    fetchJson<TimelineEvent[]>("timeline"),
-  ]);
-  return { caseData, people, locations, evidence, timeline };
-}
 
 export function loadBookmarks(): Set<string> {
   return new Set<string>(
@@ -74,12 +48,4 @@ export function loadHypothesis(): Hypothesis {
   return JSON.parse(
     <string>localStorage.getItem(STORAGE_KEY_HYPOTHESIS),
   ) as Hypothesis;
-}
-
-async function fetchJson<T>(path: string): Promise<T> {
-  const res = await fetch(`http://localhost:3000/${path}`);
-  if (!res.ok) {
-    throw new Error("Could not load " + path + " (" + res.status + ")");
-  }
-  return (await res.json()) as Promise<T>;
 }

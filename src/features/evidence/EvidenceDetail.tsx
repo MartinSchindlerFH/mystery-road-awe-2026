@@ -4,7 +4,7 @@ import { useState } from "react";
 import {
   loadNoteForEvidence,
   saveNoteForEvidence,
-} from "../../../js/data/caseData";
+} from "../../../js/localStorage";
 
 type EvidenceDetail = {
   evidence: Evidence;

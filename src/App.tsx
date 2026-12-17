@@ -1,66 +1,48 @@
 import { Navigate, Route, Routes } from "react-router";
-import { useCaseFile, type CaseFileState } from "../js/data/useCaseFile.js";
 import { DashboardPage } from "./features/dashboard/DashboardPage.jsx";
 import { EvidencePage } from "./features/evidence/EvidencePage.jsx";
-import { PeoplePage } from "./features/peopleLocations/PeoplePage.jsx";
+import { PeopleLocationPage } from "./features/peopleLocations/PeopleLocationPage";
 import { PersonDetailPage } from "./features/peopleLocations/PersonDetailPage.jsx";
 import { TimelinePage } from "./features/timeline/TimelinePage.jsx";
 import { WorkspacePage } from "./features/workspace/WorkspacePage.jsx";
 import { AppFooter } from "./shell/AppFooter.jsx";
 import { AppHeader } from "./shell/AppHeader.jsx";
-import { LoadingOverlay } from "./shell/LoadingOverlay.jsx";
 import { NotFoundPage } from "./shell/NotFoundPage.jsx";
 import { createContext, ReactNode, useState } from "react";
-import { loadBookmarks, saveBookmarks } from "../js/data/caseData";
-
-type PagesProps = {
-  caseFile: CaseFileState;
-};
+import { loadBookmarks, saveBookmarks } from "../js/localStorage";
 
 export function App() {
-  const caseFile = useCaseFile();
-
   return (
     <>
-      <LoadingOverlay visible={caseFile.status === "loading"} />
       <AppHeader />
       <main className="app-main">
-        <Pages caseFile={caseFile} />
+        <Pages />
       </main>
       <AppFooter />
     </>
   );
 }
 
-function Pages({ caseFile }: PagesProps) {
-  if (caseFile.status === "loading") return null;
-  if (caseFile.status === "error") {
-    return <div className="warning-banner">{caseFile.message}</div>;
-  }
-  const file = caseFile.file;
-
+function Pages() {
   return (
     <BookmarkProvider>
       <Routes>
-        <Route path="/" element={<DashboardPage file={file} />} />
-        <Route path="/evidence" element={<EvidencePage file={file} />} />
+        <Route path="/" element={<DashboardPage />} />
+        <Route path="/evidence" element={<EvidencePage />} />
         <Route path="/team" element={<Navigate to="/team/people" replace />} />
         <Route
           path="/team/people"
-          element={<PeoplePage file={file} tab="people" />}
+          element={<PeopleLocationPage tab="people" />}
         />
 
-        <Route
-          path="/team/people/:personId"
-          element={<PersonDetailPage file={file} />}
-        />
+        <Route path="/team/people/:personId" element={<PersonDetailPage />} />
 
         <Route
           path="/team/locations"
-          element={<PeoplePage file={file} tab="locations" />}
+          element={<PeopleLocationPage tab="locations" />}
         />
-        <Route path="/timeline" element={<TimelinePage file={file} />} />
-        <Route path="/workspace" element={<WorkspacePage file={file} />} />
+        <Route path="/timeline" element={<TimelinePage />} />
+        <Route path="/workspace" element={<WorkspacePage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BookmarkProvider>

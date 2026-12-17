@@ -1,6 +1,6 @@
 import { Evidence, Person } from "../../../js/types";
 import { useState } from "react";
-import { loadHypothesis, saveHypothesis } from "../../../js/data/caseData";
+import { loadHypothesis, saveHypothesis } from "../../../js/localStorage";
 
 type HypothesisCardProps = {
   people: Person[];

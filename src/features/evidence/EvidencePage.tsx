@@ -1,19 +1,32 @@
 import { EvidenceToolbar } from "./EvidenceToolbar";
 import { PageSection } from "../../components/PageSection";
-import { CaseFile } from "../../../js/data/caseData";
 import { EvidenceCard } from "./EvidenceCard";
-import type { Evidence } from "../../../js/types";
+import type { Evidence, Person } from "../../../js/types";
 import { useReducer, useState } from "react";
 import { EvidenceDetail } from "./EvidenceDetail";
 import { useSearchParams } from "react-router";
+import { fetchEvidence, fetchLocations, fetchPeople } from "../../../js/data";
+import { MultiLoadable } from "../../components/Loadable";
 
-type EvidencePageProps = {
-  file: CaseFile;
-};
-
-export function EvidencePage({ file }: EvidencePageProps) {
+export function EvidencePage() {
   const [searchParams] = useSearchParams();
   const paramEvidenceId = searchParams.get("evidence") ?? "";
+
+  const {
+    data: people,
+    loading: peopleLoading,
+    error: peopleError,
+  } = fetchPeople();
+  const {
+    data: locations,
+    loading: locationsLoading,
+    error: locationsError,
+  } = fetchLocations();
+  const {
+    data: evidence,
+    loading: evidenceLoading,
+    error: evidenceError,
+  } = fetchEvidence();
 
   // TODO scroll to evidence detail when evidence is selected (either via param or state)
   const [selectedEvidence, setSelectedEvidence] = useState<
@@ -21,68 +34,76 @@ export function EvidencePage({ file }: EvidencePageProps) {
   >(
     paramEvidenceId === ""
       ? undefined
-      : file.evidence.filter((ev) => ev.id === paramEvidenceId).at(0),
+      : evidence.filter((ev) => ev.id === paramEvidenceId).at(0),
   );
 
   const [filters, dispatch] = useReducer(filterReducer, initialFilters);
 
   return (
-    <PageSection title="Evidence Catalogue">
-      <EvidenceToolbar
-        // Convert to Set to de-duplicate the list of types (because JavaScript lacks a .distinct())
-        types={[...new Set(file.evidence.map((evidence) => evidence.type))]}
-        people={file.people}
-        locations={file.locations}
+    <MultiLoadable
+      loadings={[peopleLoading, locationsLoading, evidenceLoading]}
+      errorMessages={[peopleError, locationsError, evidenceError]}
+    >
+      <PageSection title="Evidence Catalogue">
+        <EvidenceToolbar
+          // Convert to Set to de-duplicate the list of types (because JavaScript lacks a .distinct())
+          types={[...new Set(evidence.map((evidence) => evidence.type))]}
+          people={people}
+          locations={locations}
 
-        filters={filters}
-        filterDispatch={dispatch}
-      />
+          filters={filters}
+          filterDispatch={dispatch}
+        />
 
-      <div id="evidenceListContainer">
-        <div id="evidenceLoadingIndicator" className="evidence-loading hidden">
-          <div className="spinner"></div>
-          <p>Loading evidence&hellip;</p>
+        <div id="evidenceListContainer">
+          <div
+            id="evidenceLoadingIndicator"
+            className="evidence-loading hidden"
+          >
+            <div className="spinner"></div>
+            <p>Loading evidence&hellip;</p>
+          </div>
+          <div id="evidenceList" className="evidence-grid">
+            {evidence.length === 0 ? (
+              <p>No evidence matches the current filters.</p>
+            ) : (
+              sortEvidence(
+                filterEvidence(evidence, filters, people),
+                filters.sortEvidence,
+              ).map((evidence) => (
+                <EvidenceCard
+                  evidence={evidence}
+                  handleShowEvidenceDetailView={() =>
+                    setSelectedEvidence(evidence)
+                  }
+                  key={evidence.id}
+                />
+              ))
+            )}
+          </div>
         </div>
-        <div id="evidenceList" className="evidence-grid">
-          {file.evidence.length === 0 ? (
-            <p>No evidence matches the current filters.</p>
-          ) : (
-            sortEvidence(
-              filterEvidence(file.evidence, filters, file),
-              filters.sortEvidence,
-            ).map((evidence) => (
-              <EvidenceCard
-                evidence={evidence}
-                handleShowEvidenceDetailView={() =>
-                  setSelectedEvidence(evidence)
-                }
-                key={evidence.id}
-              />
-            ))
-          )}
-        </div>
-      </div>
 
-      {selectedEvidence === undefined ? (
-        ""
-      ) : (
-        <div id="evidenceDetailSection" className="evidence-detail">
-          <EvidenceDetail
-            evidence={selectedEvidence}
-            people={file.people}
-            locations={file.locations}
-            handleCloseDetailView={() => setSelectedEvidence(undefined)}
-          />
-        </div>
-      )}
-    </PageSection>
+        {selectedEvidence === undefined ? (
+          ""
+        ) : (
+          <div id="evidenceDetailSection" className="evidence-detail">
+            <EvidenceDetail
+              evidence={selectedEvidence}
+              people={people}
+              locations={locations}
+              handleCloseDetailView={() => setSelectedEvidence(undefined)}
+            />
+          </div>
+        )}
+      </PageSection>
+    </MultiLoadable>
   );
 }
 
 function filterEvidence(
   allEvidence: Evidence[],
   filters: FilterState,
-  caseFile: CaseFile,
+  people: Person[],
 ): Evidence[] {
   const results = [];
   for (let i = 0; i < allEvidence.length; i++) {
@@ -106,7 +127,7 @@ function filterEvidence(
     )
       matches = false;
     if (matches && filters.filterPerson) {
-      const person = caseFile.people.filter(
+      const person = people.filter(
         (person) => person.id == filters.filterPerson,
       )[0];
       if (!person || item.personIds.includes(person.id)) matches = false;

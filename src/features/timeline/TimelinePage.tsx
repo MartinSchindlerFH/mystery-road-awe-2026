@@ -1,20 +1,43 @@
 import { useSearchParams } from "react-router";
 import { PageSection } from "../../components/PageSection.jsx";
-import type { CaseFile } from "../../../js/data/caseData.js";
 import { TimelineList } from "./TimelineList.jsx";
 import { TimelineToolbar } from "./TimelineToolbar.jsx";
 import { useReducer, useState } from "react";
 import { TimelineEvidenceModal } from "./TimelineEvidenceModal";
 import { getObjectById } from "../../../js/utils";
 import { Evidence } from "../../../js/types";
+import {
+  fetchEvidence,
+  fetchLocations,
+  fetchPeople,
+  fetchTimeline,
+} from "../../../js/data";
+import { MultiLoadable } from "../../components/Loadable";
 
-type TimelinePageProps = {
-  file: CaseFile;
-};
-
-export function TimelinePage({ file }: TimelinePageProps) {
+export function TimelinePage() {
   const [searchParams] = useSearchParams();
   const selectedPerson = searchParams.get("person") ?? "";
+
+  const {
+    data: people,
+    loading: peopleLoading,
+    error: peopleError,
+  } = fetchPeople();
+  const {
+    data: timeline,
+    loading: timelineLoading,
+    error: timelineError,
+  } = fetchTimeline();
+  const {
+    data: locations,
+    loading: locationsLoading,
+    error: locationsError,
+  } = fetchLocations();
+  const {
+    data: evidence,
+    loading: evidenceLoading,
+    error: evidenceError,
+  } = fetchEvidence();
 
   const [filters, dispatch] = useReducer(
     filterReducer,
@@ -25,34 +48,49 @@ export function TimelinePage({ file }: TimelinePageProps) {
     Evidence | undefined
   >(undefined);
 
-  const types = [...new Set(file.timeline.map((event) => event.type))];
+  const types = [...new Set(timeline.map((event) => event.type))];
 
   return (
-    <PageSection title="Investigation Timeline">
-      <TimelineToolbar
-        people={file.people}
-        locations={file.locations}
-        types={types}
-        filters={filters}
-        filterDispatch={dispatch}
-      />
-      <TimelineList
-        events={file.timeline}
-        locations={file.locations}
-        filters={filters}
-        selectEvidence={(evidenceId) =>
-          setSelectedEvidence(getObjectById(file.evidence, evidenceId))
-        }
-      />
-      {selectedEvidence ? (
-        <TimelineEvidenceModal
-          selectedEvidence={selectedEvidence}
-          clearSelectedEvidence={() => setSelectedEvidence(undefined)}
+    <MultiLoadable
+      loadings={[
+        peopleLoading,
+        timelineLoading,
+        locationsLoading,
+        evidenceLoading,
+      ]}
+      errorMessages={[
+        peopleError,
+        timelineError,
+        locationsError,
+        evidenceError,
+      ]}
+    >
+      <PageSection title="Investigation Timeline">
+        <TimelineToolbar
+          people={people}
+          locations={locations}
+          types={types}
+          filters={filters}
+          filterDispatch={dispatch}
         />
-      ) : (
-        ""
-      )}
-    </PageSection>
+        <TimelineList
+          events={timeline}
+          locations={locations}
+          filters={filters}
+          selectEvidence={(evidenceId) =>
+            setSelectedEvidence(getObjectById(evidence, evidenceId))
+          }
+        />
+        {selectedEvidence ? (
+          <TimelineEvidenceModal
+            selectedEvidence={selectedEvidence}
+            clearSelectedEvidence={() => setSelectedEvidence(undefined)}
+          />
+        ) : (
+          ""
+        )}
+      </PageSection>
+    </MultiLoadable>
   );
 }
 
