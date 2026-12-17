@@ -1,8 +1,8 @@
-import express from "express";
-import {registerDataApi} from "./data.mjs";
+import express, { Application } from "express";
 import cors from "cors";
+import { registerDataApi } from "./data";
 
-const app = express();
+const app: Application = express();
 
 app.use(cors({ origin: true }));
 
