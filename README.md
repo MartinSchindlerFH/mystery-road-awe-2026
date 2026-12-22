@@ -17,7 +17,7 @@ during the course will be to analyse, maintain, refactor, migrate, and extend it
 ## Running the application
 
 This application uses `fetch()` to load its case data from local JSON files, so it must be served
-over HTTP — opening `v1.html` directly from the filesystem (`file://`) will not work in most
+over HTTP — opening `index.html` directly from the filesystem (`file://`) will not work in most
 browsers.
 
 Any static file server will do. For example, from the project root:
