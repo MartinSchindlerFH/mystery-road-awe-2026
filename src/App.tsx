@@ -9,7 +9,7 @@ import { AppFooter } from "./shell/AppFooter.jsx";
 import { AppHeader } from "./shell/AppHeader.jsx";
 import { NotFoundPage } from "./shell/NotFoundPage.jsx";
 import { createContext, ReactNode, useState } from "react";
-import { loadBookmarks, saveBookmarks } from "../js/localStorage";
+import { loadBookmarks, saveBookmarks } from "./lib/localStorage";
 
 export function App() {
   return (

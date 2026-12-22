@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { Person } from "../../../js/types";
+import type { Person } from "../../lib/types";
 
 type PersonCardProps = {
   person: Person;

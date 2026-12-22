@@ -1,5 +1,5 @@
-import { Evidence } from "../../../js/types";
-import { formatDate } from "../../../js/utils";
+import { Evidence } from "../../lib/types";
+import { formatDate } from "../../lib/utils";
 import { useContext } from "react";
 import { BookmarkContext } from "../../App";
 import { RelevanceBadge, StatusBadge } from "../../components/Badge";

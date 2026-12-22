@@ -1,4 +1,4 @@
-import type { CaseLocation } from "../../../js/types";
+import type { CaseLocation } from "../../lib/types";
 
 type LocationCardProps = {
   location: CaseLocation;

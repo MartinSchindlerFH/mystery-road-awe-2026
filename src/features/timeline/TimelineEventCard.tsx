@@ -1,5 +1,5 @@
-import type { CaseLocation, TimelineEvent } from "../../../js/types";
-import { formatDate, getObjectById } from "../../../js/utils.js";
+import type { CaseLocation, TimelineEvent } from "../../lib/types";
+import { formatDate, getObjectById } from "../../lib/utils.js";
 import { CertaintyBadge } from "../../components/Badge";
 
 type TimelineEventCardProps = {

@@ -1,4 +1,4 @@
-import { CaseLocation, Person } from "../../../js/types";
+import { CaseLocation, Person } from "../../lib/types";
 import { ActionDispatch } from "react";
 import { FilterAction, FilterState } from "./EvidencePage";
 

@@ -4,14 +4,14 @@ import { TimelineList } from "./TimelineList.jsx";
 import { TimelineToolbar } from "./TimelineToolbar.jsx";
 import { useReducer, useState } from "react";
 import { TimelineEvidenceModal } from "./TimelineEvidenceModal";
-import { getObjectById } from "../../../js/utils";
-import { Evidence } from "../../../js/types";
+import { getObjectById } from "../../lib/utils";
+import { Evidence } from "../../lib/types";
 import {
   fetchEvidence,
   fetchLocations,
   fetchPeople,
   fetchTimeline,
-} from "../../../js/data";
+} from "../../lib/data";
 import { MultiLoadable } from "../../components/Loadable";
 
 export function TimelinePage() {

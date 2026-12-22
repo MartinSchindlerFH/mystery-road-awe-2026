@@ -1,4 +1,4 @@
-import type { Evidence } from "../../../js/types";
+import type { Evidence } from "../../lib/types";
 import { StatusBadge } from "../../components/Badge.jsx";
 import { Panel } from "./Panel.jsx";
 

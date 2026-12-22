@@ -1,4 +1,4 @@
-import type { CaseData } from "../../../js/types";
+import type { CaseData } from "../../lib/types";
 import { Badge } from "../../components/Badge.jsx";
 
 type CaseSummaryCardProps = {

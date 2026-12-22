@@ -1,10 +1,10 @@
-import { CaseLocation, Evidence, Person } from "../../../js/types";
-import { formatDate, getObjectById } from "../../../js/utils";
+import { CaseLocation, Evidence, Person } from "../../lib/types";
+import { formatDate, getObjectById } from "../../lib/utils";
 import { useState } from "react";
 import {
   loadNoteForEvidence,
   saveNoteForEvidence,
-} from "../../../js/localStorage";
+} from "../../lib/localStorage";
 
 type EvidenceDetail = {
   evidence: Evidence;

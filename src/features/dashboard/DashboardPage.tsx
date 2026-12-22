@@ -13,7 +13,7 @@ import {
   fetchLocations,
   fetchPeople,
   fetchTimeline,
-} from "../../../js/data";
+} from "../../lib/data";
 import { MultiLoadable } from "../../components/Loadable";
 
 export function DashboardPage() {

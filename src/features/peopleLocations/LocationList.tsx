@@ -1,5 +1,5 @@
 import { LocationCard } from "./LocationCard.jsx";
-import { fetchLocations } from "../../../js/data";
+import { fetchLocations } from "../../lib/data";
 import { Loadable } from "../../components/Loadable";
 
 export function LocationList() {

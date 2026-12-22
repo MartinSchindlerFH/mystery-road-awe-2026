@@ -1,4 +1,4 @@
-import { Evidence } from "../../../js/types";
+import { Evidence } from "../../lib/types";
 import { useNavigate } from "react-router";
 
 type BookmarkedEvidenceSectionProps = {

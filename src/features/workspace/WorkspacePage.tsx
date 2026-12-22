@@ -4,8 +4,8 @@ import { BookmarkedEvidenceSection } from "./BookmarkedEvidenceSection";
 import { PersonalNotesSection } from "./PersonalNotesSection";
 import { useContext } from "react";
 import { BookmarkContext } from "../../App";
-import { loadNoteForEvidence } from "../../../js/localStorage";
-import { fetchEvidence, fetchPeople } from "../../../js/data";
+import { loadNoteForEvidence } from "../../lib/localStorage";
+import { fetchEvidence, fetchPeople } from "../../lib/data";
 import { MultiLoadable } from "../../components/Loadable";
 
 export function WorkspacePage() {

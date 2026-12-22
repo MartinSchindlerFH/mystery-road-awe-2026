@@ -1,5 +1,5 @@
-import type { TimelineEvent } from "../../../js/types";
-import { formatDate } from "../../../js/utils.js";
+import type { TimelineEvent } from "../../lib/types";
+import { formatDate } from "../../lib/utils.js";
 import { Panel } from "./Panel.jsx";
 
 type RecentTimelineListProps = {

@@ -1,11 +1,11 @@
 import { EvidenceToolbar } from "./EvidenceToolbar";
 import { PageSection } from "../../components/PageSection";
 import { EvidenceCard } from "./EvidenceCard";
-import type { Evidence, Person } from "../../../js/types";
+import type { Evidence, Person } from "../../lib/types";
 import { useReducer, useState } from "react";
 import { EvidenceDetail } from "./EvidenceDetail";
 import { useSearchParams } from "react-router";
-import { fetchEvidence, fetchLocations, fetchPeople } from "../../../js/data";
+import { fetchEvidence, fetchLocations, fetchPeople } from "../../lib/data";
 import { MultiLoadable } from "../../components/Loadable";
 
 export function EvidencePage() {

@@ -1,4 +1,4 @@
-import type { CaseLocation, TimelineEvent } from "../../../js/types";
+import type { CaseLocation, TimelineEvent } from "../../lib/types";
 import { TimelineEventCard } from "./TimelineEventCard.jsx";
 import { FilterState } from "./TimelinePage";
 

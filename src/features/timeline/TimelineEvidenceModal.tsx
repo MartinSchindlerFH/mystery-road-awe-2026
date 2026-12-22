@@ -1,5 +1,5 @@
-import { Evidence } from "../../../js/types";
-import { formatDate } from "../../../js/utils";
+import { Evidence } from "../../lib/types";
+import { formatDate } from "../../lib/utils";
 import { useNavigate } from "react-router";
 
 type TimelineEvidenceModalProps = {

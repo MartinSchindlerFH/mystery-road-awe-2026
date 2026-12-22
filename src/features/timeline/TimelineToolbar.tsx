@@ -1,4 +1,4 @@
-import type { CaseLocation, Person } from "../../../js/types";
+import type { CaseLocation, Person } from "../../lib/types";
 import { FilterAction, FilterState } from "./TimelinePage";
 import { ActionDispatch } from "react";
 

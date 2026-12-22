@@ -3,7 +3,7 @@ import { StatusBadge } from "../../components/Badge.jsx";
 import { PageSection } from "../../components/PageSection.jsx";
 import { NotFoundPage } from "../../shell/NotFoundPage.jsx";
 import { PersonCard } from "./PersonCard.jsx";
-import { fetchEvidence, fetchPeople } from "../../../js/data";
+import { fetchEvidence, fetchPeople } from "../../lib/data";
 import { MultiLoadable } from "../../components/Loadable";
 
 export function PersonDetailPage() {

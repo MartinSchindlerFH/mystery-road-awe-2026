@@ -1,7 +1,7 @@
 import { Link } from "react-router";
-import type { Person } from "../../../js/types";
+import type { Person } from "../../lib/types";
 import { PersonCard } from "./PersonCard.jsx";
-import { fetchEvidence, fetchPeople } from "../../../js/data";
+import { fetchEvidence, fetchPeople } from "../../lib/data";
 import { MultiLoadable } from "../../components/Loadable";
 
 export function PeopleList() {
