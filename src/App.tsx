@@ -25,7 +25,7 @@ export function App() {
 
 function Pages() {
   return (
-    <CollaborationContextProvider url="ws://localhost:3000">
+    <CollaborationContextProvider url="ws://127.0.0.1:3000">
       <BookmarkProvider>
         <Routes>
           <Route path="/" element={<DashboardPage />} />
