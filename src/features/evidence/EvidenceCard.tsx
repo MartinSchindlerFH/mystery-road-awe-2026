@@ -1,8 +1,8 @@
 import { Evidence } from "../../lib/types";
 import { formatDate } from "../../lib/utils";
 import { useContext } from "react";
-import { BookmarkContext } from "../../App";
 import { RelevanceBadge, StatusBadge } from "../../components/Badge";
+import { BookmarkContext } from "../../contexts/BookmarkContext";
 
 type EvidenceCardProp = {
   evidence: Evidence;

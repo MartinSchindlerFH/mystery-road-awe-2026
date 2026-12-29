@@ -5,7 +5,6 @@ import { RecentEvidenceList } from "./RecentEvidenceList.jsx";
 import { RecentTimelineList } from "./RecentTimelineList.jsx";
 import { ReviewProgress } from "./ReviewProgress.jsx";
 import { StatCard } from "./StatCard.jsx";
-import { BookmarkContext } from "../../App";
 import { useContext } from "react";
 import {
   fetchCase,
@@ -15,6 +14,7 @@ import {
   fetchTimeline,
 } from "../../lib/data";
 import { MultiLoadable } from "../../components/Loadable";
+import { BookmarkContext } from "../../contexts/BookmarkContext";
 
 export function DashboardPage() {
   const bookmarkProvider = useContext(BookmarkContext);

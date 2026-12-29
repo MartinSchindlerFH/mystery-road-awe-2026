@@ -3,13 +3,14 @@ import { HypothesisCard } from "./HypothesisCard";
 import { BookmarkedEvidenceSection } from "./BookmarkedEvidenceSection";
 import { PersonalNotesSection } from "./PersonalNotesSection";
 import { useContext } from "react";
-import { BookmarkContext } from "../../App";
 import { loadNoteForEvidence } from "../../lib/localStorage";
 import { fetchEvidence, fetchPeople } from "../../lib/data";
 import { MultiLoadable } from "../../components/Loadable";
+import { CollaborationContext } from "../../contexts/CollaborationContext";
+import { PresenceBadge } from "../../components/PresenceBadge";
 
 export function WorkspacePage() {
-  const bookmarkProvider = useContext(BookmarkContext);
+  const collaborationProvider = useContext(CollaborationContext);
 
   const {
     data: people,
@@ -28,10 +29,15 @@ export function WorkspacePage() {
       errorMessages={[peopleError, evidenceError]}
     >
       <PageSection title="Investigator Workspace">
+        <PresenceBadge
+          ownDisplayName={collaborationProvider?.ownUsername}
+          participants={collaborationProvider?.connectedUsers}
+          connectionState={collaborationProvider?.connectionState}
+        />
         <div className="workspace-grid">
           <BookmarkedEvidenceSection
             bookmarkedEvidence={evidence.filter(
-              (ev) => bookmarkProvider?.bookmarkedIds.has(ev.id) ?? false,
+              (ev) => collaborationProvider?.bookmarkIds.has(ev.id) ?? false,
             )}
           />
 

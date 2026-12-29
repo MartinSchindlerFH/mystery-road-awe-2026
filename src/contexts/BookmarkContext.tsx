@@ -6,7 +6,7 @@ type BookmarkContextValue = {
   toggleBookmark: (id: string) => void;
 };
 
-const BookmarkContext = createContext<BookmarkContextValue | null>(null);
+export const BookmarkContext = createContext<BookmarkContextValue | null>(null);
 
 export function BookmarkProvider({ children }: { children: ReactNode }) {
   const [bookmarkedIds, setBookmarkedIds] =

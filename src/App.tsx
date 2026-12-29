@@ -9,6 +9,7 @@ import { AppFooter } from "./shell/AppFooter.jsx";
 import { AppHeader } from "./shell/AppHeader.jsx";
 import { NotFoundPage } from "./shell/NotFoundPage.jsx";
 import { BookmarkProvider } from "./contexts/BookmarkContext";
+import { CollaborationContextProvider } from "./contexts/CollaborationContext";
 
 export function App() {
   return (
@@ -24,26 +25,31 @@ export function App() {
 
 function Pages() {
   return (
-    <BookmarkProvider>
-      <Routes>
-        <Route path="/" element={<DashboardPage />} />
-        <Route path="/evidence" element={<EvidencePage />} />
-        <Route path="/team" element={<Navigate to="/team/people" replace />} />
-        <Route
-          path="/team/people"
-          element={<PeopleLocationPage tab="people" />}
-        />
+    <CollaborationContextProvider url="ws://localhost:3000">
+      <BookmarkProvider>
+        <Routes>
+          <Route path="/" element={<DashboardPage />} />
+          <Route path="/evidence" element={<EvidencePage />} />
+          <Route
+            path="/team"
+            element={<Navigate to="/team/people" replace />}
+          />
+          <Route
+            path="/team/people"
+            element={<PeopleLocationPage tab="people" />}
+          />
 
-        <Route path="/team/people/:personId" element={<PersonDetailPage />} />
+          <Route path="/team/people/:personId" element={<PersonDetailPage />} />
 
-        <Route
-          path="/team/locations"
-          element={<PeopleLocationPage tab="locations" />}
-        />
-        <Route path="/timeline" element={<TimelinePage />} />
-        <Route path="/workspace" element={<WorkspacePage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
-    </BookmarkProvider>
+          <Route
+            path="/team/locations"
+            element={<PeopleLocationPage tab="locations" />}
+          />
+          <Route path="/timeline" element={<TimelinePage />} />
+          <Route path="/workspace" element={<WorkspacePage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </BookmarkProvider>
+    </CollaborationContextProvider>
   );
 }
