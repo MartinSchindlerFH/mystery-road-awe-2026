@@ -8,8 +8,7 @@ import { WorkspacePage } from "./features/workspace/WorkspacePage.jsx";
 import { AppFooter } from "./shell/AppFooter.jsx";
 import { AppHeader } from "./shell/AppHeader.jsx";
 import { NotFoundPage } from "./shell/NotFoundPage.jsx";
-import { createContext, ReactNode, useState } from "react";
-import { loadBookmarks, saveBookmarks } from "./lib/localStorage";
+import { BookmarkProvider } from "./contexts/BookmarkContext";
 
 export function App() {
   return (
@@ -46,36 +45,5 @@ function Pages() {
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BookmarkProvider>
-  );
-}
-
-// --------------------------- Bookmark Context ----------------------------------
-type BookmarkContextValue = {
-  bookmarkedIds: Set<string>;
-  toggleBookmark: (id: string) => void;
-};
-
-export const BookmarkContext = createContext<BookmarkContextValue | null>(null);
-
-function BookmarkProvider({ children }: { children: ReactNode }) {
-  const [bookmarkedIds, setBookmarkedIds] =
-    useState<Set<string>>(loadBookmarks());
-
-  function toggleBookmark(evidenceId: string) {
-    const next = new Set(bookmarkedIds);
-    if (next.has(evidenceId)) {
-      next.delete(evidenceId);
-    } else {
-      next.add(evidenceId);
-    }
-
-    setBookmarkedIds(next);
-    saveBookmarks(next);
-  }
-
-  return (
-    <BookmarkContext.Provider value={{ bookmarkedIds, toggleBookmark }}>
-      {children}
-    </BookmarkContext.Provider>
   );
 }

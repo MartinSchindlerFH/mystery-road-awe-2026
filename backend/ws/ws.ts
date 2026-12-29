@@ -54,5 +54,5 @@ async function fetchValidBookmarkValues(): Promise<string[]> {
     "utf8",
   );
 
-  return JSON.parse(contents).map((x:any) => x.id);
+  return JSON.parse(contents).map((x: any) => x.id);
 }
