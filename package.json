@@ -12,7 +12,7 @@
     "type:check": "tsc --noEmit",
     "lint:check": "eslint common src",
     "lint:fix": "eslint common src backend --fix",
-    "format:check": "prettier --check common src",
+    "format:check": "prettier --check common src backend",
     "format:fix": "prettier --write common src backend",
     "start": "serve ."
   },
