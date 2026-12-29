@@ -2,7 +2,7 @@ import { Evidence } from "../../lib/types";
 import { formatDate } from "../../lib/utils";
 import { useContext } from "react";
 import { RelevanceBadge, StatusBadge } from "../../components/Badge";
-import { BookmarkContext } from "../../contexts/BookmarkContext";
+import { CollaborationContext } from "../../contexts/CollaborationContext";
 
 type EvidenceCardProp = {
   evidence: Evidence;
@@ -13,10 +13,9 @@ export function EvidenceCard({
   evidence,
   handleShowEvidenceDetailView,
 }: EvidenceCardProp) {
-  const bookmarkProvider = useContext(BookmarkContext);
+  const bookmarkProvider = useContext(CollaborationContext);
 
-  const isBookmarked =
-    bookmarkProvider?.bookmarkedIds.has(evidence.id) ?? false;
+  const isBookmarked = bookmarkProvider?.bookmarkIds.has(evidence.id) ?? false;
 
   return (
     <div

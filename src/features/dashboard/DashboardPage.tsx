@@ -14,10 +14,10 @@ import {
   fetchTimeline,
 } from "../../lib/data";
 import { MultiLoadable } from "../../components/Loadable";
-import { BookmarkContext } from "../../contexts/BookmarkContext";
+import { CollaborationContext } from "../../contexts/CollaborationContext";
 
 export function DashboardPage() {
-  const bookmarkProvider = useContext(BookmarkContext);
+  const bookmarkProvider = useContext(CollaborationContext);
 
   const {
     data: caseData,
@@ -76,7 +76,7 @@ export function DashboardPage() {
           <StatCard value={people.length} label="People" />
           <StatCard value={locations.length} label="Locations" />
           <StatCard
-            value={bookmarkProvider?.bookmarkedIds.size ?? 0}
+            value={bookmarkProvider?.bookmarkIds.size ?? 0}
             label="Bookmarked"
           />
           <StatCard value={reviewedCount} label="Reviewed" />

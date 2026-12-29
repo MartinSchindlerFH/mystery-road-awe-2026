@@ -1,3 +1,4 @@
+/*
 import { createContext, ReactNode, useState } from "react";
 import { loadBookmarks, saveBookmarks } from "../lib/localStorage";
 
@@ -30,3 +31,4 @@ export function BookmarkProvider({ children }: { children: ReactNode }) {
     </BookmarkContext.Provider>
   );
 }
+*/

@@ -20,7 +20,7 @@ export function PresenceBadge({
             .keys()
             .filter((x) => x !== ownDisplayName)
             .map((x) => (
-              <Badge label={x} tone={"unreviewed"} key={x}/>
+              <Badge label={x} tone={"unreviewed"} key={x} />
             ))}
         </div>
       ) : (

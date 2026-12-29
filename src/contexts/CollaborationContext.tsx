@@ -81,8 +81,6 @@ function initWebSocket(
     const socket = new WebSocket(url);
     wsRef.current = socket;
 
-    console.log(`init websocket ${socket}`);
-
     socket.onopen = () => {
       attemptRef.current = 0;
 
@@ -95,8 +93,6 @@ function initWebSocket(
     };
 
     socket.onmessage = (event) => {
-      console.log(event.data.toString());
-
       handleServerMessage(
         JSON.parse(event.data.toString()) as ServerMessage,
         setOwnUsername,
